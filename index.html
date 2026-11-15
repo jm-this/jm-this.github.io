@@ -200,23 +200,69 @@
     vertical-align: 1px;
   }
 
-  /* Selected publications: thumbnail layout */
-  .selected-list li {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 1rem;
-    align-items: start;
-    padding: 1rem 0;
+  /* Selected publications: paper details above a full-width figure. */
+  .selected-list > li {
+    display: block;
+    padding: 1.25rem 0 1.75rem;
   }
+  .selected-list > li + li { padding-top: 1.75rem; }
+  .selected-list .pub-title {
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+  }
+  .selected-list .pub-authors {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 0.45rem;
+  }
+  .selected-list .me { color: var(--text); }
+  .pub-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.7rem;
+  }
+  .selected-list .venue {
+    color: var(--text);
+    font-size: 1rem;
+    font-style: normal;
+  }
+  .selected-list .pub-links { margin-top: 0; }
+  .selected-list .pub-links a {
+    font-size: 0.83rem;
+    padding: 0.18rem 0.55rem;
+    color: #314659;
+    background: #d7eaf5;
+    border-color: #d7eaf5;
+  }
+  .selected-list .pub-links a:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .pub-figure { margin: 1rem 0 0; }
   .pub-thumb {
-    width: 320px;
-    aspect-ratio: 4 / 3;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
     display: block;
   }
+  .pub-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    aspect-ratio: 16 / 5;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .pub-figure [hidden] { display: none; }
   .pub-content { min-width: 0; }
 
   /* Date-sorted publications: date gutter */
@@ -234,15 +280,12 @@
   }
 
   @media (max-width: 640px) {
-    .selected-list li, .dated-list li {
+    .dated-list li {
       grid-template-columns: 1fr;
       gap: 0.6rem;
     }
-    .pub-thumb {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 16 / 9;
-    }
+    .selected-list .pub-title { font-size: 1.1rem; }
+    .pub-image-placeholder { min-height: 120px; }
     .pub-date { margin-bottom: -0.3rem; }
   }
 
@@ -423,30 +466,43 @@
   </div>
 
   <h2>Selected Publications</h2>
+  <!-- Selected publications, newest first. -->
   <ol class="pub-list selected-list">
     <li>
-      <img class="pub-thumb" src="assets/mvp_lam.png" alt="MVP-LAM thumbnail" onerror="this.style.background='var(--bg-soft)';this.removeAttribute('src');">
-      <div class="pub-content">
-        <div class="pub-title">MVP-LAM: Learning Action-Centric Latent Action via Cross-Viewpoint Reconstruction</div>
-        <div class="pub-authors"><span class="me">Jung Min Lee</span>, Dohyeok Lee, Seokhun Ju, Taehyun Cho, Jin Woo Koo, Li Zhao, Sangwoo Hong, Jungwoo Lee</div>
-        <div class="venue">ICML 2026</div>
-        <div class="pub-links">
-          <a href="https://www.arxiv.org/abs/2602.03668" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://github.com/jmSNU/mvp_lam?tab=readme-ov-file" target="_blank" rel="noopener">Code</a>
-          <a href="https://jm-this.github.io/mvp_lam/" target="_blank" rel="noopener">Website</a>
-        </div>
-      </div>
-    </li>
-    <li>
-      <img class="pub-thumb" src="assets/why_latent.png" alt="Why Latent Actions Fail thumbnail" onerror="this.style.background='var(--bg-soft)';this.removeAttribute('src');">
       <div class="pub-content">
         <div class="pub-title">Why Latent Actions Fail, and How to Prevent It</div>
         <div class="pub-authors"><span class="me">Jung Min Lee</span>, TaeHyun Cho, Li Zhao, Jungwoo Lee</div>
-        <div class="venue">NeurIPS 2026</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/pdf/2605.20223" target="_blank" rel="noopener">arXiv</a>
+        <div class="pub-meta">
+          <div class="venue">NeurIPS 2026</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/pdf/2605.20223" target="_blank" rel="noopener">arXiv</a>
+          </div>
         </div>
       </div>
+      <figure class="pub-figure">
+        <!-- Replace this image file to update the figure; its original aspect ratio is preserved. -->
+        <img class="pub-thumb" src="assets/why_latent.png" alt="Why Latent Actions Fail, and How to Prevent It overview" decoding="async" onload="this.hidden=false;this.nextElementSibling.hidden=true;" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+        <figcaption class="pub-image-placeholder" hidden>Figure coming soon</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div class="pub-content">
+        <div class="pub-title">MVP-LAM: Learning Action-Centric Latent Action via Cross-Viewpoint Reconstruction</div>
+        <div class="pub-authors"><span class="me">Jung Min Lee</span>, Dohyeok Lee, Seokhun Ju, Taehyun Cho, Jin Woo Koo, Li Zhao, Sangwoo Hong, Jungwoo Lee</div>
+        <div class="pub-meta">
+          <div class="venue">ICML 2026</div>
+          <div class="pub-links">
+            <a href="https://www.arxiv.org/abs/2602.03668" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://github.com/jmSNU/mvp_lam?tab=readme-ov-file" target="_blank" rel="noopener">Code</a>
+            <a href="https://jm-this.github.io/mvp_lam/" target="_blank" rel="noopener">Website</a>
+          </div>
+        </div>
+      </div>
+      <figure class="pub-figure">
+        <!-- Replace this image file to update the figure; its original aspect ratio is preserved. -->
+        <img class="pub-thumb" src="assets/mvp_lam.png" alt="MVP-LAM overview" decoding="async" onload="this.hidden=false;this.nextElementSibling.hidden=true;" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+        <figcaption class="pub-image-placeholder" hidden>Figure coming soon</figcaption>
+      </figure>
     </li>
   </ol>
 
@@ -477,18 +533,6 @@
       </div>
     </li>
     <li>
-      <span class="pub-date">Oct 2025</span>
-      <div class="pub-content">
-        <div class="pub-title">Learning Robust Visuomotor Policy through Dynamics-Alignment</div>
-        <div class="pub-authors">Dohyeok Lee, <span class="me">Jung Min Lee</span>, Munkyung Kim, Seokhun Ju, Jin Woo Koo, Kyungjae Lee, Dohyeong Kim, TaeHyun Cho, Jungwoo Lee</div>
-        <div class="venue">CoRL 2026/CVPR 2025 EAI Workshop</div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2510.27114" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://dynamics-aligned-policy.github.io/" target="_blank" rel="noopener">Website</a>
-        </div>
-      </div>
-    </li>
-    <li>
       <span class="pub-date">Dec 2025</span>
       <div class="pub-content">
         <div class="pub-title">Viewpoint-Invariant Latent Action Learning from Human Video Demonstrations</div>
@@ -497,6 +541,18 @@
         <div class="pub-links">
           <a href="https://openreview.net/pdf?id=Dd4UIrXLKj" target="_blank" rel="noopener">PDF</a>
           <a href="https://space-in-vision-language-embodied-ai.github.io" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="pub-date">Oct 2025</span>
+      <div class="pub-content">
+        <div class="pub-title">Learning Robust Visuomotor Policy through Dynamics-Alignment</div>
+        <div class="pub-authors">Dohyeok Lee, <span class="me">Jung Min Lee</span>, Munkyung Kim, Seokhun Ju, Jin Woo Koo, Kyungjae Lee, Dohyeong Kim, TaeHyun Cho, Jungwoo Lee</div>
+        <div class="venue">CoRL 2026/CVPR 2025 EAI Workshop</div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2510.27114" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://dynamics-aligned-policy.github.io/" target="_blank" rel="noopener">Website</a>
         </div>
       </div>
     </li>
@@ -518,22 +574,6 @@
 
   <div class="exp-card">
     <div class="exp-head">
-      <img class="exp-logo" src="assets/snu.png" alt="Seoul National University" onerror="this.style.display='none';">
-      <div>
-        <p class="exp-role">M.S. Student, Electrical and Computer Engineering</p>
-        <p class="exp-org">Seoul National University</p>
-        <p class="exp-meta">2025 — Present &nbsp;·&nbsp; Seoul, Korea</p>
-      </div>
-    </div>
-    <ul class="exp-bullets">
-      <li>Researching <strong>robot foundation models</strong>: VLA pretraining, latent action learning, and scaling manipulation policies from web-scale video.</li>
-      <li>First-authored <strong>MVP-LAM</strong> (ICML 2026) and <strong>“Why Latent Actions Fail, and How to Prevent It.”</strong></li>
-      <li>Collaborating with Li Zhao (Microsoft Research) under Prof. Jung Woo Lee.</li>
-    </ul>
-  </div>
-
-  <div class="exp-card">
-    <div class="exp-head">
       <img class="exp-logo" src="assets/lg.png" alt="LG AI Research" onerror="this.style.display='none';">
       <div>
         <p class="exp-role">Research Intern</p>
@@ -545,6 +585,22 @@
       <li>Develop <strong>robot foundation models</strong> using 256 &times; B200 GPUs.</li>
       <li>Curate a large-scale video dataset with 30K hours and 2M episodes</li>
       <li>Research on effective training methods to leverage human video data for VLA models.</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-head">
+      <img class="exp-logo" src="assets/snu.png" alt="Seoul National University" onerror="this.style.display='none';">
+      <div>
+        <p class="exp-role">M.S. Student, Electrical and Computer Engineering</p>
+        <p class="exp-org">Seoul National University</p>
+        <p class="exp-meta">2025 — Present &nbsp;·&nbsp; Seoul, Korea</p>
+      </div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Researching <strong>robot foundation models</strong>: VLA pretraining, latent action learning, and scaling manipulation policies from web-scale video.</li>
+      <li>First-authored <strong>MVP-LAM</strong> (ICML 2026) and <strong>“Why Latent Actions Fail, and How to Prevent It.”</strong></li>
+      <li>Collaborating with Li Zhao (Microsoft Research) under Prof. Jung Woo Lee.</li>
     </ul>
   </div>
 
@@ -560,7 +616,7 @@
   </ul>
 
   <footer class="footer">
-    <span>Last updated: 2026.09.25</span>
+    <span>Last updated: 2026.11.15</span>
     <span>© 2026 Jung Min LEE</span>
   </footer>
 

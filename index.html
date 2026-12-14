@@ -324,7 +324,8 @@
     margin-top: 0.5rem;
   }
 
-  .pub-links a {
+  .pub-links a,
+  .pub-links button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -346,6 +347,12 @@
     border-color: #9ca3af;
     background: #e5e7eb;
     text-decoration: none;
+  }
+
+  .pub-links button:disabled {
+    font-family: inherit;
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   /* Selected publications */
@@ -669,6 +676,11 @@
     <h2 id="news-title">News</h2>
 
     <div class="news-item">
+      <span class="news-date">Dec 2026</span>
+      <span>Released <em>“<a href="https://arxiv.org/abs/2612.18079" target="_blank" rel="noopener">A Generalist via Latent Actions for Real-World Robot Manipulation</a>”</em> on arXiv.</span>
+    </div>
+
+    <div class="news-item">
       <span class="news-date">Sep 2026</span>
       <span><em>“Why Latent Actions Fail, and How to Prevent It”</em> is accepted to NeurIPS 2026!</span>
     </div>
@@ -739,15 +751,18 @@
     <ol class="pub-list selected-list">
       <li>
         <div class="pub-content">
-          <div class="pub-title">Why Latent Actions Fail, and How to Prevent It</div>
+          <div class="pub-title">A Generalist via Latent Actions for Real-World Robot Manipulation</div>
           <div class="pub-authors">
-            <span class="me">Jung Min Lee</span>, TaeHyun Cho, Li Zhao, Jungwoo Lee
+            <span class="me">Jung Min Lee</span>, Kyuhwan Shim, Dowon Kim, Jisung Kim,
+            Sihaeng Lee, Seung Hwan Kim, Jinhyung Kim, Jungwoo Lee
           </div>
 
           <div class="pub-meta">
-            <div class="venue">NeurIPS 2026</div>
+            <div class="venue">arXiv preprint, 2026</div>
             <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2605.20223" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://arxiv.org/abs/2612.18079" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" disabled>Code</button>
+              <button type="button" disabled>Website</button>
             </div>
           </div>
         </div>
@@ -755,8 +770,8 @@
         <figure class="pub-figure">
           <img
             class="pub-thumb"
-            src="assets/why_latent.png"
-            alt="Why Latent Actions Fail, and How to Prevent It overview"
+            src="assets/gla.png"
+            alt="GLA overview"
             decoding="async"
             onload="this.hidden=false;this.nextElementSibling.hidden=true;"
             onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
@@ -803,6 +818,23 @@
     <h2 id="publications-title">Publications</h2>
 
     <ol class="pub-list dated-list">
+      <li>
+        <span class="pub-date">Dec 2026</span>
+        <div class="pub-content">
+          <div class="pub-title">A Generalist via Latent Actions for Real-World Robot Manipulation</div>
+          <div class="pub-authors">
+            <span class="me">Jung Min Lee</span>, Kyuhwan Shim, Dowon Kim, Jisung Kim,
+            Sihaeng Lee, Seung Hwan Kim, Jinhyung Kim, Jungwoo Lee
+          </div>
+          <div class="venue">arXiv preprint, 2026</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2612.18079" target="_blank" rel="noopener">arXiv</a>
+            <button type="button" disabled>Code</button>
+            <button type="button" disabled>Website</button>
+          </div>
+        </div>
+      </li>
+
       <li>
         <span class="pub-date">May 2026</span>
         <div class="pub-content">
@@ -947,7 +979,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <span>Last updated: 2026.11.15</span>
+    <span>Last updated: 2026.12.14</span>
     <span>© 2026 Jung Min LEE</span>
   </footer>
 
